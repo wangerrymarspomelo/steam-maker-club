@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師投影用｜25項工具黑色輪廓猜謎機（核心一）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --gold: #fbbf24;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .edition-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    /* 投影主舞台 */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+    .btn-green:hover { filter: brightness(1.08); }
+
+    .projection-screen {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 4px solid #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+    }
+    .proj-number {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+    }
+    .proj-angle {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+    .silhouette-box {
+      width: 78%;
+      height: 70%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .silhouette-box svg {
+      width: 100%;
+      height: 100%;
+      max-height: 460px;
+      display: block;
+    }
+    .proj-answer-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 8px 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .proj-answer-bar.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-status {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-status strong { color: var(--text); font-size: 18px; }
+
+    /* 右側題庫與賓果喊號控制面板 */
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+    }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .sidebar-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .num-pill {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s;
+    }
+    .num-pill:hover { border-color: var(--accent); }
+    .num-pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .num-pill.called {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .num-pill.active.called {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .answer-key-list {
+      flex: 1;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .key-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .key-row:hover { background: rgba(56, 189, 248, 0.15); }
+    .key-row.active { background: rgba(56, 189, 248, 0.25); outline: 1px solid var(--accent); }
+    .key-num {
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 28px;
+    }
+    .key-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .key-name.masked {
+      filter: blur(5px);
+      opacity: 0.5;
+    }
+    .hint-footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* 全螢幕投影模式 */
+    body.fullscreen-mode header,
+    body.fullscreen-mode .sidebar {
+      display: none;
+    }
+    body.fullscreen-mode main {
+      grid-template-columns: 1fr;
+      max-width: 100%;
+      padding: 12px;
+    }
+    body.fullscreen-mode .projection-screen {
+      max-height: calc(100vh - 120px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">核心一 (1) 教師投影</span>
+      <h1>25 項生活科技與 STEAM 工具｜純黑輪廓猜謎機</h1>
+    </div>
+    <div class="edition-tabs" id="editionTabs">
+      <button class="tab-btn active" data-ed="ed1">第一版｜浮力裝置</button>
+      <button class="tab-btn" data-ed="ed2">第二版｜彈射工具</button>
+      <button class="tab-btn" data-ed="ed3">第三版｜動力器具</button>
+      <button class="tab-btn" data-ed="ed4">第四版｜結構工程</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-gold" id="toggleAnswerBtn">👁️ 揭曉工具名稱 (Space)</button>
+          <button class="btn" id="shuffleBtn">🔀 洗牌隨機出題</button>
+          <button class="btn" id="resetOrderBtn">🔢 恢復原順序</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-green" id="downloadPngBtn">💾 下載純黑輪廓 PNG</button>
+          <button class="btn btn-primary" id="fullscreenBtn">⛶ 全螢幕投影</button>
+        </div>
+      </div>
+
+      <div class="projection-screen" id="projectionScreen">
+        <div class="proj-number" id="projNumber">#01</div>
+        <div class="proj-angle" id="projAngle">視角：側面輪廓</div>
+        <div class="silhouette-box" id="silhouetteBox"></div>
+        <div class="proj-answer-bar hidden" id="projAnswerBar">單孔打孔鉗</div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn" id="prevBtn">⬅️ 上一張 (←)</button>
+        <div class="nav-status" id="navStatus">第 <strong>1</strong> / 25 題（投影編號：#01）</div>
+        <button class="btn btn-primary" id="nextBtn">下一張 (→) ➡️</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>題號快選 / 賓果進度</h2>
+        <button class="btn" id="toggleListMaskBtn" style="padding:4px 8px; font-size:11.5px;">👀 教師偷看</button>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <div class="answer-key-list" id="answerKeyList"></div>
+      <div class="hint-footer">
+        💡 <strong>課堂操作建議：</strong><br />
+        1. 先按「🔀 洗牌隨機出題」，避免學生直接照手冊順序猜。<br />
+        2. 投影純黑輪廓圖讓學生在手冊 P.04 空格填入「#編號」。<br />
+        3. 全部對答完畢後，可使用本畫面繼續進行 P.05「兩場賓果連線」。
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // 四個版本各自的 25 項工具（與學生手冊 P.04 完全同步）
+    const EDITIONS = {
+      ed1: {
+        title: "第一版｜浮力裝置",
+        tools: [
+          "單孔打孔鉗", "手捻鑽 / 錐子", "精密剪刀", "電工膠帶", "鋼直尺 (30cm)",
+          "電子精密秤", "碼錶 / 計時器", "量杯 / 量筒", "油性麥克筆", "雙面膠",
+          "量角器 / 三角板", "長尾夾", "美工刀", "切割墊", "熱熔膠槍",
+          "尖嘴鉗", "游標卡尺", "白膠 (PVA樹脂)", "砂紙", "圓規",
+          "十字螺絲起子", "斜口鉗", "捲尺 (3米)", "G型夾 / 快速夾", "安全護目鏡"
+        ]
+      },
+      ed2: {
+        title: "第二版｜彈射工具",
+        tools: [
+          "斜口鉗", "三角銼刀", "線鋸 / 手鋸", "熱熔膠槍", "瞬間膠 (快乾)",
+          "束線帶", "摺紙壓線筆", "精密剪刀", "量角器", "電子精密秤",
+          "彈簧秤 / 測力計", "捲尺 (5米)", "美工刀", "切割墊", "鋼直尺 (30cm)",
+          "尖嘴鉗", "G型夾 / 快速夾", "手捻鑽 / 錐子", "砂紙", "白膠 (PVA樹脂)",
+          "游標卡尺", "電工膠帶", "長尾夾", "單孔打孔鉗", "安全護目鏡"
+        ]
+      },
+      ed3: {
+        title: "第三版｜動力器具",
+        tools: [
+          "美工刀", "切割墊", "手捻鑽 / 錐子", "熱熔膠槍", "電工膠帶",
+          "精密剪刀", "手動打氣筒", "游標卡尺", "鋼直尺 (30cm)", "電子精密秤",
+          "捲尺 (5米)", "碼錶 / 計時器", "束線帶", "斜口鉗", "尖嘴鉗",
+          "圓規", "砂紙", "量角器", "單孔打孔鉗", "長尾夾",
+          "油性麥克筆", "十字螺絲起子", "G型夾 / 快速夾", "雙面膠", "安全護目鏡"
+        ]
+      },
+      ed4: {
+        title: "第四版｜結構工程",
+        tools: [
+          "美工刀", "切割墊", "鋼直尺 (30cm)", "熱熔膠槍", "白膠 (PVA樹脂)",
+          "手捻鑽 / 錐子", "斜口鉗", "G型夾 / 快速夾", "黏土塑形刮刀", "電子精密秤",
+          "量角器", "氣泡水平儀", "精密剪刀", "砂紙", "游標卡尺",
+          "圓規", "電工膠帶", "雙面膠", "尖嘴鉗", "線鋸 / 手鋸",
+          "十字螺絲起子", "單孔打孔鉗", "捲尺 (3米)", "油性麥克筆", "安全護目鏡"
+        ]
+      }
+    };
+
+    // 36 組純黑填滿輪廓 SVG（白底 #ffffff，工具本體純黑 #000000，僅內部鏤空使用 #ffffff）
+    const TOOL_SVGS = {
+      "單孔打孔鉗": {
+        angle: "視角：45° 張口側面輪廓",
+        svg: `<g fill="#000000">
+          <path d="M70,130 L215,92 C232,88 248,96 254,112 L262,135 L195,148 L195,160 L270,160 C276,160 280,166 276,174 L256,210 C248,224 232,228 214,220 L74,168 C62,163 60,134 70,130 Z"/>
+          <path d="M195,126 L325,75 C340,70 350,84 338,96 L220,145 Z"/>
+          <path d="M210,168 L334,218 C346,224 338,242 322,238 L192,188 Z"/>
+          <circle cx="152" cy="145" r="9" fill="#ffffff"/>
+          <rect x="234" y="138" width="10" height="22" rx="3" fill="#ffffff"/>
+        </g>`
+      },
+      "手捻鑽 / 錐子": {
+        angle: "視角：正側面垂直輪廓",
+        svg: `<g fill="#000000">
+          <path d="M175,35 C155,35 148,50 155,66 L168,95 L168,145 L182,160 L195,160 L208,145 L208,95 L221,66 C228,50 221,35 201,35 Z"/>
+          <rect x="180" y="158" width="16" height="28" rx="3"/>
+          <polygon points="184,186 192,186 190,268 188,278 186,268"/>
+          <path d="M178,195 L198,205 M178,215 L198,225 M178,235 L198,245" stroke="#ffffff" stroke-width="3"/>
+        </g>`
+      },
+      "精密剪刀": {
+        angle: "視角：微張俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M65,105 C65,72 115,68 135,95 L178,136 L345,112 C356,111 356,120 342,126 L195,154 L132,128 C105,136 65,132 65,105 Z"/>
+          <path d="M65,195 C65,228 115,232 135,205 L178,164 L345,188 C356,189 356,180 342,174 L195,146 L132,172 C105,164 65,168 65,195 Z"/>
+          <ellipse cx="98" cy="103" rx="20" ry="13" fill="#ffffff"/>
+          <ellipse cx="98" cy="197" rx="20" ry="13" fill="#ffffff"/>
+          <circle cx="192" cy="150" r="4" fill="#ffffff"/>
+        </g>`
+      },
+      "電工膠帶": {
+        angle: "視角：45° 立體斜視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M200,72 C125,72 72,102 72,142 L72,186 C72,226 125,256 200,256 C275,256 328,226 328,186 L328,142 C328,102 275,72 200,72 Z"/>
+          <ellipse cx="200" cy="140" rx="56" ry="26" fill="#ffffff"/>
+          <path d="M298,170 L355,195 L350,235 L278,210 Z"/>
+        </g>`
+      },
+      "鋼直尺 (30cm)": {
+        angle: "視角：斜擺俯視輪廓",
+        svg: `<g fill="#000000" transform="rotate(-18 200 150)">
+          <rect x="40" y="128" width="320" height="44" rx="4"/>
+          <circle cx="62" cy="150" r="7" fill="#ffffff"/>
+          <path d="M90,128 L90,142 M110,128 L110,138 M130,128 L130,142 M150,128 L150,138 M170,128 L170,142 M190,128 L190,138 M210,128 L210,142 M230,128 L230,138 M250,128 L250,142 M270,128 L270,138 M290,128 L290,142 M310,128 L310,138 M330,128 L330,142" stroke="#ffffff" stroke-width="2.5"/>
+        </g>`
+      },
+      "電子精密秤": {
+        angle: "視角：前上方 35° 俯視輪廓",
+        svg: `<g fill="#000000">
+          <polygon points="95,70 305,70 335,235 65,235"/>
+          <rect x="65" y="235" width="270" height="16" rx="4"/>
+          <rect x="122" y="88" width="156" height="92" rx="8" fill="#ffffff"/>
+          <rect x="130" y="96" width="140" height="76" rx="5" fill="#000000"/>
+          <rect x="132" y="192" width="84" height="28" rx="4" fill="#ffffff"/>
+          <circle cx="240" cy="206" r="8" fill="#ffffff"/>
+          <circle cx="264" cy="206" r="8" fill="#ffffff"/>
+        </g>`
+      },
+      "碼錶 / 計時器": {
+        angle: "視角：正面立體輪廓",
+        svg: `<g fill="#000000">
+          <rect x="184" y="34" width="32" height="22" rx="4"/>
+          <rect x="176" y="54" width="48" height="14" rx="3"/>
+          <polygon points="122,74 142,60 154,76 134,90"/>
+          <polygon points="278,74 258,60 246,76 266,90"/>
+          <circle cx="200" cy="166" r="95"/>
+          <circle cx="200" cy="166" r="66" fill="#ffffff"/>
+          <rect x="158" y="148" width="84" height="36" rx="4" fill="#000000"/>
+        </g>`
+      },
+      "量杯 / 量筒": {
+        angle: "視角：正側面輪廓",
+        svg: `<g fill="#000000">
+          <path d="M105,65 L125,85 L125,242 C125,252 135,258 148,258 L252,258 C265,258 275,252 275,242 L275,85 L285,65 Z"/>
+          <path d="M275,95 L322,95 C336,95 344,105 344,122 L344,186 C344,202 336,212 322,212 L275,212 L275,192 L316,192 C322,192 325,188 325,182 L325,126 C325,120 322,115 316,115 L275,115 Z"/>
+          <path d="M145,115 L178,115 M145,145 L168,145 M145,175 L178,175 M145,205 L168,205" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </g>`
+      },
+      "油性麥克筆": {
+        angle: "視角：傾斜 30° 側面輪廓",
+        svg: `<g fill="#000000" transform="rotate(-28 200 150)">
+          <rect x="75" y="130" width="185" height="42" rx="8"/>
+          <polygon points="260,134 295,139 295,163 260,168"/>
+          <polygon points="295,143 322,147 322,155 295,159"/>
+          <rect x="65" y="135" width="14" height="32" rx="4"/>
+          <rect x="115" y="124" width="75" height="7" rx="3"/>
+        </g>`
+      },
+      "雙面膠": {
+        angle: "視角：45° 捲軸拉出輪廓",
+        svg: `<g fill="#000000">
+          <circle cx="170" cy="150" r="88"/>
+          <circle cx="170" cy="150" r="44" fill="#ffffff"/>
+          <path d="M198,233 L348,233 L348,208 L235,208 Z"/>
+        </g>`
+      },
+      "量角器 / 三角板": {
+        angle: "視角：半圓與直角組合俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M55,220 A145,145 0 0,1 345,220 Z"/>
+          <path d="M115,200 A85,85 0 0,1 285,200 Z" fill="#ffffff"/>
+          <circle cx="200" cy="210" r="5" fill="#ffffff"/>
+        </g>`
+      },
+      "量角器": {
+        angle: "視角：正面俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M55,220 A145,145 0 0,1 345,220 Z"/>
+          <path d="M115,200 A85,85 0 0,1 285,200 Z" fill="#ffffff"/>
+          <circle cx="200" cy="210" r="5" fill="#ffffff"/>
+        </g>`
+      },
+      "長尾夾": {
+        angle: "視角：45° 立體側面輪廓",
+        svg: `<g fill="#000000">
+          <polygon points="120,165 280,165 305,245 95,245"/>
+          <circle cx="120" cy="165" r="14"/>
+          <circle cx="280" cy="165" r="14"/>
+          <path d="M155,165 L145,82 C142,58 175,52 182,76 L195,165" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round"/>
+          <path d="M245,165 L255,82 C258,58 225,52 218,76 L205,165" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round"/>
+        </g>`
+      },
+      "美工刀": {
+        angle: "視角：刀片推出側面輪廓",
+        svg: `<g fill="#000000" transform="rotate(-22 200 150)">
+          <path d="M55,134 L250,134 L268,168 L55,168 C45,168 42,134 55,134 Z"/>
+          <polygon points="260,138 338,138 358,164 260,164"/>
+          <rect x="138" y="126" width="38" height="10" rx="3"/>
+          <path d="M285,138 L275,164 M310,138 L300,164 M335,138 L325,164" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="68" cy="151" r="5" fill="#ffffff"/>
+        </g>`
+      },
+      "切割墊": {
+        angle: "視角：微傾斜俯視矩形輪廓",
+        svg: `<g fill="#000000">
+          <polygon points="62,62 338,62 355,238 45,238"/>
+          <rect x="78" y="80" width="244" height="140" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <path d="M118,80 L118,220 M158,80 L158,220 M198,80 L198,220 M238,80 L238,220 M278,80 L278,220 M78,115 L322,115 M78,150 L322,150 M78,185 L322,185" stroke="#ffffff" stroke-width="1.5"/>
+        </g>`
+      },
+      "熱熔膠槍": {
+        angle: "視角：標準側面輪廓",
+        svg: `<g fill="#000000">
+          <path d="M95,105 L295,105 L312,118 L355,118 L355,136 L312,136 L295,148 L195,148 L155,248 C150,260 122,258 118,244 L132,165 L95,165 Z"/>
+          <rect x="42" y="116" width="56" height="22" rx="4"/>
+          <path d="M192,148 L175,190 C172,196 184,200 190,192 L210,148 Z"/>
+          <path d="M255,148 L272,240 L238,240" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>`
+      },
+      "尖嘴鉗": {
+        angle: "視角：張嘴俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M62,92 C78,84 135,105 178,136 L332,126 C340,126 340,134 328,138 L196,154 L152,150 C112,124 72,110 56,105 Z"/>
+          <path d="M62,208 C78,216 135,195 178,164 L332,174 C340,174 340,166 328,162 L196,146 L152,150 C112,176 72,190 56,195 Z"/>
+          <circle cx="186" cy="150" r="8"/>
+        </g>`
+      },
+      "游標卡尺": {
+        angle: "視角：正側面輪廓",
+        svg: `<g fill="#000000">
+          <rect x="52" y="128" width="305" height="26" rx="2"/>
+          <polygon points="52,154 78,154 78,236 52,205"/>
+          <polygon points="52,128 74,128 64,78 52,92"/>
+          <rect x="118" y="114" width="96" height="54" rx="4"/>
+          <polygon points="118,168 142,168 142,236 118,205"/>
+          <polygon points="118,114 140,114 130,78 118,92"/>
+          <rect x="135" y="124" width="62" height="24" rx="2" fill="#ffffff"/>
+        </g>`
+      },
+      "白膠 (PVA樹脂)": {
+        angle: "視角：直立側面輪廓",
+        svg: `<g fill="#000000">
+          <polygon points="193,34 207,34 214,68 186,68"/>
+          <rect x="172" y="68" width="56" height="22" rx="4"/>
+          <path d="M168,90 L232,90 L254,122 L254,252 C254,262 246,268 234,268 L166,268 C154,268 146,262 146,252 L146,122 Z"/>
+          <rect x="164" y="148" width="72" height="64" rx="6" fill="#ffffff"/>
+        </g>`
+      },
+      "砂紙": {
+        angle: "視角：捲角片狀透視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M85,78 L315,78 L315,212 C285,232 255,244 238,244 L85,244 Z"/>
+          <path d="M238,244 C260,218 278,195 315,212 C295,232 268,244 238,244 Z" fill="#ffffff"/>
+          <path d="M238,244 C260,218 278,195 315,212" fill="none" stroke="#000000" stroke-width="5"/>
+        </g>`
+      },
+      "圓規": {
+        angle: "視角：A字張開正面輪廓",
+        svg: `<g fill="#000000">
+          <rect x="192" y="32" width="16" height="28" rx="4"/>
+          <circle cx="200" cy="74" r="22"/>
+          <polygon points="184,88 202,94 130,256 118,266 116,246"/>
+          <polygon points="216,88 198,94 268,236 286,230"/>
+          <rect x="256" y="218" width="38" height="12" rx="3" transform="rotate(-24 275 224)"/>
+          <polygon points="274,234 282,232 288,262 280,264"/>
+          <circle cx="200" cy="74" r="6" fill="#ffffff"/>
+        </g>`
+      },
+      "十字螺絲起子": {
+        angle: "視角：斜擺側面輪廓",
+        svg: `<g fill="#000000" transform="rotate(-24 200 150)">
+          <path d="M52,132 C42,132 42,168 52,168 L158,168 C168,168 175,160 175,150 C175,140 168,132 158,132 Z"/>
+          <rect x="175" y="143" width="150" height="14" rx="2"/>
+          <polygon points="325,142 356,147 356,153 325,158"/>
+          <path d="M72,140 L145,140 M72,160 L145,160" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </g>`
+      },
+      "斜口鉗": {
+        angle: "視角：張口俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M70,84 C88,76 142,102 184,134 L256,110 C272,115 282,132 282,146 L204,154 L158,148 C118,122 82,106 62,100 Z"/>
+          <path d="M70,216 C88,224 142,198 184,166 L256,190 C272,185 282,168 282,154 L204,146 L158,152 C118,178 82,194 62,200 Z"/>
+          <circle cx="192" cy="150" r="9"/>
+        </g>`
+      },
+      "捲尺 (3米)": {
+        angle: "視角：側面拉出尺帶輪廓",
+        svg: `<g fill="#000000">
+          <path d="M72,115 C72,72 108,52 154,52 C200,52 232,84 232,128 L232,226 C232,238 222,246 210,246 L94,246 C80,246 72,236 72,222 Z"/>
+          <rect x="232" y="218" width="118" height="20"/>
+          <polygon points="350,210 362,210 362,242 346,242"/>
+          <circle cx="152" cy="148" r="32" fill="#ffffff"/>
+          <circle cx="152" cy="148" r="14" fill="#000000"/>
+        </g>`
+      },
+      "捲尺 (5米)": {
+        angle: "視角：側面拉出尺帶輪廓",
+        svg: `<g fill="#000000">
+          <path d="M68,110 C68,66 106,46 154,46 C202,46 236,80 236,126 L236,228 C236,240 226,248 212,248 L90,248 C76,248 68,238 68,224 Z"/>
+          <rect x="236" y="218" width="120" height="22"/>
+          <polygon points="356,208 368,208 368,244 350,244"/>
+          <circle cx="152" cy="148" r="34" fill="#ffffff"/>
+          <circle cx="152" cy="148" r="15" fill="#000000"/>
+        </g>`
+      },
+      "G型夾 / 快速夾": {
+        angle: "視角：正側面輪廓",
+        svg: `<g fill="#000000">
+          <path d="M115,52 L245,52 L245,86 L152,86 L152,212 L245,212 L245,246 L115,246 C96,246 86,232 86,214 L86,84 C86,66 96,52 115,52 Z"/>
+          <rect x="218" y="128" width="16" height="145" rx="3"/>
+          <rect x="192" y="260" width="68" height="14" rx="5"/>
+          <ellipse cx="226" cy="126" rx="22" ry="7"/>
+        </g>`
+      },
+      "安全護目鏡": {
+        angle: "視角：45° 正上方俯視輪廓",
+        svg: `<g fill="#000000">
+          <path d="M72,115 C72,92 125,84 200,84 C275,84 328,92 328,115 L335,172 C335,198 286,214 236,204 C216,198 212,182 200,182 C188,182 184,198 164,204 C114,214 65,198 65,172 Z"/>
+          <path d="M96,122 C135,112 265,112 304,122 L308,166 C280,186 232,182 214,162 C206,154 194,154 186,162 C168,182 120,186 92,166 Z" fill="#ffffff"/>
+          <path d="M72,135 L40,165 M328,135 L360,165" stroke="#000000" stroke-width="12" stroke-linecap="round"/>
+        </g>`
+      },
+      "三角銼刀": {
+        angle: "視角：斜擺側面輪廓",
+        svg: `<g fill="#000000" transform="rotate(-22 200 150)">
+          <path d="M52,132 C42,132 42,168 52,168 L142,164 C150,164 156,158 156,150 C156,142 150,136 142,136 Z"/>
+          <rect x="156" y="144" width="22" height="12"/>
+          <polygon points="178,138 352,144 352,156 178,162"/>
+          <path d="M195,140 L210,160 M215,140 L230,160 M235,140 L250,160 M255,140 L270,160 M275,140 L290,160 M295,140 L310,160" stroke="#ffffff" stroke-width="2"/>
+        </g>`
+      },
+      "線鋸 / 手鋸": {
+        angle: "視角：U型弓架側面輪廓",
+        svg: `<g fill="#000000">
+          <path d="M62,155 L118,155 C126,155 130,164 128,176 L112,248 C108,262 84,260 86,244 L98,182 L62,182 Z"/>
+          <path d="M126,165 L126,76 C126,64 136,56 150,56 L325,56 C338,56 346,64 346,76 L346,165" fill="none" stroke="#000000" stroke-width="16" stroke-linejoin="round"/>
+          <rect x="122" y="160" width="228" height="6"/>
+        </g>`
+      },
+      "瞬間膠 (快乾)": {
+        angle: "視角：直立側面輪廓",
+        svg: `<g fill="#000000">
+          <polygon points="196,28 204,28 214,82 186,82"/>
+          <rect x="176" y="82" width="48" height="18" rx="3"/>
+          <path d="M168,100 L232,100 L240,256 L160,256 Z"/>
+          <rect x="152" y="254" width="96" height="14" rx="3"/>
+        </g>`
+      },
+      "束線帶": {
+        angle: "視角：圈狀穿扣俯視輪廓",
+        svg: `<g fill="#000000">
+          <circle cx="192" cy="150" r="88" fill="none" stroke="#000000" stroke-width="14"/>
+          <rect x="262" y="132" width="30" height="36" rx="4"/>
+          <path d="M290,150 L356,150" stroke="#000000" stroke-width="12" stroke-linecap="round"/>
+        </g>`
+      },
+      "摺紙壓線筆": {
+        angle: "視角：斜擺側面輪廓",
+        svg: `<g fill="#000000" transform="rotate(-28 200 150)">
+          <rect x="75" y="140" width="215" height="20" rx="10"/>
+          <polygon points="290,145 322,148 322,152 290,155"/>
+          <circle cx="326" cy="150" r="6"/>
+          <circle cx="72" cy="150" r="9"/>
+        </g>`
+      },
+      "彈簧秤 / 測力計": {
+        angle: "視角：垂直懸掛正面輪廓",
+        svg: `<g fill="#000000">
+          <circle cx="200" cy="48" r="18" fill="none" stroke="#000000" stroke-width="9"/>
+          <rect x="176" y="66" width="48" height="148" rx="8"/>
+          <rect x="192" y="86" width="16" height="106" rx="4" fill="#ffffff"/>
+          <rect x="188" y="135" width="24" height="6" fill="#000000"/>
+          <rect x="196" y="214" width="8" height="24"/>
+          <path d="M200,238 C216,238 218,266 196,266 C182,266 180,254 186,248" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
+        </g>`
+      },
+      "手動打氣筒": {
+        angle: "視角：立式側面輪廓",
+        svg: `<g fill="#000000">
+          <rect x="120" y="42" width="144" height="18" rx="8"/>
+          <rect x="184" y="60" width="16" height="58"/>
+          <rect x="166" y="114" width="52" height="140" rx="6"/>
+          <rect x="115" y="252" width="154" height="16" rx="5"/>
+          <path d="M218,236 C282,236 305,180 285,120 C272,82 325,75 335,105" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round"/>
+        </g>`
+      },
+      "黏土塑形刮刀": {
+        angle: "視角：雙頭斜擺輪廓",
+        svg: `<g fill="#000000" transform="rotate(-25 200 150)">
+          <rect x="115" y="140" width="170" height="20" rx="8"/>
+          <path d="M55,150 C68,128 96,128 118,143 L118,157 C96,172 68,172 55,150 Z"/>
+          <polygon points="282,140 342,130 346,162 282,158"/>
+        </g>`
+      },
+      "氣泡水平儀": {
+        angle: "視角：正面長條側面輪廓",
+        svg: `<g fill="#000000">
+          <rect x="44" y="116" width="312" height="68" rx="6"/>
+          <rect x="166" y="128" width="68" height="22" rx="11" fill="#ffffff"/>
+          <circle cx="200" cy="139" r="7" fill="#000000"/>
+          <rect x="78" y="128" width="22" height="44" rx="11" fill="#ffffff"/>
+          <rect x="300" y="128" width="22" height="44" rx="11" fill="#ffffff"/>
+        </g>`
+      }
+    };
+
+    let currentEd = "ed1";
+    let order = [...Array(25).keys()]; // 0..24
+    let currentIdx = 0;
+    let answerVisible = false;
+    let listMasked = true;
+    let calledSet = new Set();
+
+    const editionTabs = document.getElementById("editionTabs");
+    const projNumber = document.getElementById("projNumber");
+    const projAngle = document.getElementById("projAngle");
+    const silhouetteBox = document.getElementById("silhouetteBox");
+    const projAnswerBar = document.getElementById("projAnswerBar");
+    const navStatus = document.getElementById("navStatus");
+    const toolGrid = document.getElementById("toolGrid");
+    const answerKeyList = document.getElementById("answerKeyList");
+    const toggleAnswerBtn = document.getElementById("toggleAnswerBtn");
+    const toggleListMaskBtn = document.getElementById("toggleListMaskBtn");
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function renderStage() {
+      const tools = EDITIONS[currentEd].tools;
+      const toolIdx = order[currentIdx];
+      const toolName = tools[toolIdx];
+      const displayNo = currentIdx + 1;
+      const item = TOOL_SVGS[toolName];
+
+      projNumber.textContent = `#${pad2(displayNo)}`;
+      projAngle.textContent = item ? item.angle : "視角：標準輪廓";
+      silhouetteBox.innerHTML = `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${item ? item.svg : ""}</svg>`;
+      projAnswerBar.textContent = toolName;
+      projAnswerBar.classList.toggle("hidden", !answerVisible);
+      toggleAnswerBtn.textContent = answerVisible ? "🙈 隱藏工具名稱 (Space)" : "👁️ 揭曉工具名稱 (Space)";
+      navStatus.innerHTML = `第 <strong>${displayNo}</strong> / 25 題（投影編號：#${pad2(displayNo)}）`;
+
+      calledSet.add(displayNo);
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const tools = EDITIONS[currentEd].tools;
+      toolGrid.innerHTML = "";
+      answerKeyList.innerHTML = "";
+
+      for (let i = 0; i < 25; i++) {
+        const displayNo = i + 1;
+        const toolName = tools[order[i]];
+
+        const pill = document.createElement("button");
+        pill.className = "num-pill" + (i === currentIdx ? " active" : "") + (calledSet.has(displayNo) ? " called" : "");
+        pill.textContent = pad2(displayNo);
+        pill.onclick = () => { currentIdx = i; renderStage(); };
+        toolGrid.appendChild(pill);
+
+        const row = document.createElement("div");
+        row.className = "key-row" + (i === currentIdx ? " active" : "");
+        row.innerHTML = `<span class="key-num">#${pad2(displayNo)}</span><span class="key-name ${listMasked ? "masked" : ""}">${toolName}</span>`;
+        row.onclick = () => { currentIdx = i; renderStage(); };
+        answerKeyList.appendChild(row);
+      }
+    }
+
+    editionTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentEd = btn.dataset.ed;
+      order = [...Array(25).keys()];
+      currentIdx = 0;
+      calledSet = new Set([1]);
+      answerVisible = false;
+      renderStage();
+    });
+
+    document.getElementById("prevBtn").onclick = () => {
+      currentIdx = (currentIdx - 1 + 25) % 25;
+      answerVisible = false;
+      renderStage();
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      currentIdx = (currentIdx + 1) % 25;
+      answerVisible = false;
+      renderStage();
+    };
+    toggleAnswerBtn.onclick = () => {
+      answerVisible = !answerVisible;
+      renderStage();
+    };
+    document.getElementById("shuffleBtn").onclick = () => {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      currentIdx = 0;
+      calledSet = new Set([1]);
+      answerVisible = false;
+      renderStage();
+    };
+    document.getElementById("resetOrderBtn").onclick = () => {
+      order = [...Array(25).keys()];
+      currentIdx = 0;
+      calledSet = new Set([1]);
+      answerVisible = false;
+      renderStage();
+    };
+    toggleListMaskBtn.onclick = () => {
+      listMasked = !listMasked;
+      toggleListMaskBtn.textContent = listMasked ? "👀 教師偷看" : "🙈 遮蔽清單";
+      renderSidebar();
+    };
+    document.getElementById("fullscreenBtn").onclick = () => {
+      document.body.classList.toggle("fullscreen-mode");
+    };
+
+    // 匯出純白底 + 純黑輪廓 PNG（1200x900）
+    document.getElementById("downloadPngBtn").onclick = () => {
+      const tools = EDITIONS[currentEd].tools;
+      const toolName = tools[order[currentIdx]];
+      const safeName = toolName.replace(/[\\/:*?"<>|]/g, "_");
+      const svgEl = silhouetteBox.querySelector("svg");
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200;
+        canvas.height = 900;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = `${currentEd}_#${pad2(currentIdx + 1)}_${safeName}_純黑輪廓.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.src = url;
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        toggleAnswerBtn.click();
+      } else if (e.key === "Escape" && document.body.classList.contains("fullscreen-mode")) {
+        document.body.classList.remove("fullscreen-mode");
+      }
+    });
+
+    renderStage();
+  </script>
+</body>
+</html>

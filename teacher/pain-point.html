@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師投影用｜生活痛點提案講解圖卡（核心一 1-2）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: var(--gold);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .edition-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+    .stage-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+
+    .slide-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      border: 4px solid #334155;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      padding: 26px 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-badge {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .slide-example-tag {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+    .slide-example-tag.show { display: inline-block; }
+
+    .visual-pane {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      height: 82%;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .visual-pane svg {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      display: block;
+    }
+
+    .info-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .item-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+      border-bottom: 3px solid #0f172a;
+      padding-bottom: 8px;
+    }
+    .info-box {
+      background: #f1f5f9;
+      border-left: 5px solid #0284c7;
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+    .info-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0369a1;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .info-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+    .prompt-box {
+      background: #eff6ff;
+      border-left: 5px solid #6366f1;
+      padding: 11px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+    .prompt-box .info-label { color: #4338ca; }
+    .prompt-box .info-text { font-size: 15.5px; font-weight: 600; color: #312e81; }
+
+    .idea-box {
+      background: #fefce8;
+      border: 2px dashed #eab308;
+      padding: 12px 14px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .idea-box.hidden-idea {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    .idea-box .info-label { color: #a16207; }
+    .idea-box.hidden-idea .info-label { color: #64748b; }
+    .idea-box .info-text { font-size: 16.5px; color: #713f12; }
+    .idea-box.hidden-idea .info-text { color: #94a3b8; font-style: italic; }
+
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-status { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .nav-status strong { color: var(--text); font-size: 18px; }
+
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar h2 { font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .item-list { display: flex; flex-direction: column; gap: 6px; }
+    .item-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.12s;
+    }
+    .item-btn:hover { border-color: var(--accent); }
+    .item-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .item-btn .no { font-weight: 900; min-width: 24px; }
+    .hint-footer {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    body.fullscreen-mode header,
+    body.fullscreen-mode .sidebar { display: none; }
+    body.fullscreen-mode main { grid-template-columns: 1fr; max-width: 100%; padding: 12px; }
+    body.fullscreen-mode .slide-card { max-height: calc(100vh - 120px); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">核心一 (2) 教師投影</span>
+      <h1>生活痛點提案｜一物多用講解圖卡</h1>
+    </div>
+    <div class="edition-tabs" id="editionTabs">
+      <button class="tab-btn active" data-ed="ed1">第一版｜浮力裝置</button>
+      <button class="tab-btn" data-ed="ed2">第二版｜彈射工具</button>
+      <button class="tab-btn" data-ed="ed3">第三版｜動力器具</button>
+      <button class="tab-btn" data-ed="ed4">第四版｜結構工程</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-gold" id="toggleIdeaBtn">💡 顯示參考延伸點子 (Space)</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-green" id="downloadPngBtn">💾 下載本張圖卡 PNG</button>
+          <button class="btn btn-primary" id="fullscreenBtn">⛶ 全螢幕投影</button>
+        </div>
+      </div>
+
+      <div class="slide-card" id="slideCard">
+        <div class="slide-badge" id="slideBadge">第 01 題 / 10</div>
+        <div class="slide-example-tag" id="exampleTag">★ 課堂示範範例（手冊已填寫）</div>
+
+        <div class="visual-pane" id="visualPane"></div>
+
+        <div class="info-pane">
+          <div class="item-title" id="itemTitle">長尾夾</div>
+
+          <div class="info-box">
+            <div class="info-label">原本的功用</div>
+            <div class="info-text" id="origUse">夾緊多張紙張與文件</div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="info-label">教師引導思考（觀察特徵）</div>
+            <div class="info-text" id="teacherHint">觀察它的三角形金屬夾身與可彎折的雙耳，如果平放、倒立或夾在桌邊能做什麼？</div>
+          </div>
+
+          <div class="idea-box" id="ideaBox">
+            <div class="info-label" id="ideaLabel">賦予它的額外功用（創客點子參考）</div>
+            <div class="info-text" id="ideaText"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn" id="prevBtn">⬅️ 上一項 (←)</button>
+        <div class="nav-status" id="navStatus">第一版｜浮力裝置 — 第 <strong>1</strong> / 10 項</div>
+        <button class="btn btn-primary" id="nextBtn">下一項 (→) ➡️</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>本版 10 項生活物品</h2>
+      <div class="item-list" id="itemList"></div>
+      <div class="hint-footer">
+        💡 <strong>教學流程建議：</strong><br />
+        1. 第 01 題「長尾夾」為示範題，先投影帶學生看懂「從原本功用→物理特徵→解決痛點」。<br />
+        2. 講解第 02～10 題時先隱藏參考點子，讓學生寫在手冊 P.06 後，再按空白鍵分享延伸點子。
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const SHARED_EXAMPLE = {
+      name: "長尾夾",
+      orig: "夾緊多張紙張與文件",
+      hint: "觀察它的三角形金屬夾身與可折疊的雙耳，平放、倒立或夾在桌緣能解決什麼痛點？",
+      idea: "立於桌面當手機支架，或夾在桌緣當充電線理線夾（手冊範例）",
+      isExample: true
+    };
+
+    const EDITIONS = {
+      ed1: {
+        title: "第一版｜浮力裝置",
+        items: [
+          SHARED_EXAMPLE,
+          { name: "空寶特瓶", orig: "盛裝飲用水或飲料", hint: "密閉氣室＋輕量耐壓塑膠，除了裝水還能利用空氣浮力或漏斗造型嗎？", idea: "倒切做成漏斗/防潑水罩、封口當浮力筒、側開洞做自動澆花器" },
+          { name: "泡麵塑膠叉", orig: "吃泡麵時撈取麵條", hint: "前端有細齒間距且握柄有彈性，在書桌或實驗室能卡住或分離什麼？", idea: "當線材梳理器、捲收耳機線、或固定水球/棉線的簡易纏繞軸" },
+          { name: "洗碗海綿", orig: "沾洗碗精刷洗餐具", hint: "多孔彈性泡棉兼具「吸水」與「緩衝吸震」特性，剪開或墊在下方能做什麼？", idea: "高空水球降落傘緩衝吸震墊、針插收納座、或桌面防滑避震墊" },
+          { name: "免洗紙杯", orig: "盛裝冷熱飲品", hint: "圓錐中空杯身能產生共鳴或聚音，杯底開孔還能變成什麼載具？", idea: "手機擴音共鳴筒、水球保護艙體、或倒扣當桌面線材集線蓋" },
+          { name: "氣泡布（防撞袋）", orig: "包覆易碎物品防撞", hint: "整片排列密封的微氣囊，除了防摔之外，跟熱傳導或浮力有什麼關係？", idea: "窗戶冬季保溫隔熱膜、水杯保冷套、或小型水上浮力墊" },
+          { name: "舊雨傘布", orig: "撐開遮雨擋陽光", hint: "輕薄防水尼龍布且抗撕裂，拆下來平鋪或縫合能應用在哪裡？", idea: "高空降落傘傘面、防塵防水背包罩、或折疊環保購物袋" },
+          { name: "吸管", orig: "吸取杯中飲料", hint: "輕質中空細圓管，若剪開縱向剖面或串接在一起能發揮什麼功能？", idea: "剖開包覆電線當理線套、插進塑膠袋當封口條、或當輕量氣動導管" },
+          { name: "鋁箔包（利樂包）", orig: "密封保存飲料", hint: "內層防水鋁箔＋外層挺度紙板，剪開攤平或折疊能擋什麼或導向什麼？", idea: "簡易太陽能聚光反光板、書桌筆筒/收納盒、或防水擋泥板" },
+          { name: "塑膠購物袋", orig: "提裝採買物品", hint: "極輕量、大面積且柔韌的薄膜，展開受風或裁剪成條狀能做什麼？", idea: "大面積空氣阻力降落傘、防滑提把護套、或搓成強韌打包繩" }
+        ]
+      },
+      ed2: {
+        title: "第二版｜彈射工具",
+        items: [
+          SHARED_EXAMPLE,
+          { name: "塑膠衣架", orig: "吊掛衣物晾乾", hint: "三角形剛性結構＋兩側掛鉤＋可剪斷的塑膠桿，變形或倒掛能做什麼？", idea: "倒掛當平板/食譜架、剪開做彈射弓支架、或排成鞋架掛鉤" },
+          { name: "橡皮筋", orig: "綑綁束緊袋口或物品", hint: "高彈性形變儲能＋高摩擦係數的橡膠材質，套在滑動處或瓶蓋上能做什麼？", idea: "套在滑牙螺絲/緊瓶蓋增摩擦止滑、或當彈射器動力儲能弦" },
+          { name: "免洗竹筷", orig: "夾取食物進食", hint: "細長高剛性木竹桿，透過三角形綁紮或交叉夾持能形成什麼結構？", idea: "製作手機腳架、發射台導軌、或搭配橡皮筋做成簡易夾物長臂" },
+          { name: "曬衣夾", orig: "夾住衣物防止被風吹落", hint: "內部有扭力彈簧與雙槓桿夾頭，固定在桌面或板材上能扮演什麼角色？", idea: "定點固定牙膏尾端擠壓器、焊接/黏著臨時治具、或簡易板機釋放扣" },
+          { name: "原子筆彈簧", orig: "按壓彈出或收回筆芯", hint: "微型壓縮螺旋彈簧，套在細線材轉折處或微型機構裡能解決什麼痛點？", idea: "套在充電線接頭處防折斷、或當微型紙彈彈射器的推進彈簧" },
+          { name: "塑膠尺", orig: "畫直線與量測長度", hint: "扁平具一定韌性與彈性的長條片，固定一端後壓下另一端會發生什麼？", idea: "簡易投石器彈臂、書本頁角壓平書籤、或開箱刮膠帶安全刀" },
+          { name: "湯匙", orig: "舀取湯品或飯菜", hint: "前端凹面勺斗＋細長槓桿柄，除了舀食物，支撐在支點上能做什麼？", idea: "投石器拋射勺斗、鞋拔輔助穿鞋、或敲擊玻璃瓶的音階棒" },
+          { name: "廢棄光碟片（CD）", orig: "儲存影音或資料", hint: "正圓形中央有標準圓孔＋鏡面反射塗層，利用圓孔或反光能做什麼？", idea: "自走車/彈射車輪胎、太陽能光學反射鏡、或理線盤捲線軸" },
+          { name: "瓦楞紙箱", orig: "裝箱打包與寄送物品", hint: "中空浪板夾層具備抗壓與輕量特性，裁切組裝後能承受什麼日常需求？", idea: "筆電散熱增高架、彈射靶箱緩衝背板、或抽屜隔板收納系統" }
+        ]
+      },
+      ed3: {
+        title: "第三版｜動力器具",
+        items: [
+          SHARED_EXAMPLE,
+          { name: "衛生紙捲筒（紙芯）", orig: "支撐捲筒衛生紙中心", hint: "圓筒結構垂直抗壓性極佳，多支並排或斜切開口能整理什麼？", idea: "直立放抽屜當充電線/襪子分類格、斜切當手機音響架、或桁架支柱" },
+          { name: "名片／廢棄卡片", orig: "展示個人聯絡資訊", hint: "防水硬質 PVC 或厚磅紙卡，對折卡榫或剪出凹槽能變身什麼？", idea: "耳機線纏繞收納卡、臨時三角手機架、或刮除貼紙殘膠刮刀" },
+          { name: "鞋盒", orig: "收納與保護鞋子", hint: "大面積硬紙盒空間，側面開孔或加裝隔板能解決桌面什麼雜亂問題？", idea: "延長線與變壓器防塵理線盒、或改裝成桌上投影暗箱" },
+          { name: "L型透明資料夾", orig: "分類收納紙本文件", hint: "兩面透明 PP 薄片韌性好且防水，剪裁彎折後能擋住什麼或當防護罩？", idea: "臨時防疫/實驗防噴濺面罩、白板筆可重複擦寫練習板、或導風葉片" },
+          { name: "鐵鋁罐拉環", orig: "拉開罐裝飲料封口", hint: "雙孔金屬片強度高、體積小，串接兩個不同物件時能發揮什麼作用？", idea: "衣架雙層串聯省空間掛鉤、壁掛相框免釘掛耳、或結構連接扣件" },
+          { name: "塑膠瓶蓋", orig: "旋緊密封瓶口", hint: "圓形淺槽結構＋側邊防滑齒紋，在桌面或模型中能當底座還是輪子？", idea: "顏料調色盤、自走車輪子、或加裝磁鐵變身冰箱/白板小掛鉤" },
+          { name: "冰棒棍", orig: "手持食用冰棒", hint: "等長扁平木片，透過交錯編織或孔洞卡榫能搭建什麼？", idea: "互鎖結構橋樑、免膠水手機立架、或攪拌與塗膠刮板" },
+          { name: "迴紋針", orig: "暫時夾住少數紙張", hint: "可自由彎折定型的細鋼絲，拉直或折出直角勾能觸及哪裡？", idea: "手機 SIM 卡退卡針、拉鍊頭臨時替代環、或細小縫隙清潔勾" },
+          { name: "報紙／牛皮紙", orig: "閱讀新聞或包裝物品", hint: "具吸濕除臭與搓揉成形特性，塞入密閉處或捲成細管能做什麼？", idea: "塞入濕鞋內快速吸水除臭、或緊實捲成抗壓結構紙管" }
+        ]
+      },
+      ed4: {
+        title: "第四版｜結構工程",
+        items: [
+          SHARED_EXAMPLE,
+          { name: "彈珠", orig: "兒童遊戲彈射或滾動玩耍", hint: "高密度正圓玻璃球＋低滾動摩擦，放在旋轉或移動底座下能變成什麼？", idea: "簡易滾珠軸承減摩轉盤、傾斜軌道觸發開關配重球、或重力計時滾珠" },
+          { name: "指尖陀螺／軸承", orig: "手指旋轉紓壓玩具", hint: "中心為低摩擦滾珠軸承，外圍有平衡配重，裝上轉盤或連桿能做什麼？", idea: "夜市幸運轉盤中心軸承、相機穩定配重塊、或低阻力風車轉軸" },
+          { name: "塑膠水瓶蓋", orig: "旋緊密封飲料瓶口", hint: "圓形蓋身可堆疊或穿軸，在夜市遊戲機台或轉動機關中適合當什麼？", idea: "夜市套圈圈代幣/籌碼、齒輪/滑輪組輪盤、或滾珠軌道轉彎護欄" },
+          { name: "牙籤", orig: "飯後清潔齒縫或叉取點心", hint: "雙頭尖細硬木針，穿過圓盤中心或當連桿插銷能扮演什麼角色？", idea: "迷你旋轉陀螺轉軸、機構活動關節插銷、或細微處點膠工具" },
+          { name: "紙盤", orig: "派對或野餐時盛裝食物", hint: "大直徑輕質圓盤且邊緣有折邊，畫上分區或剪出缺口能變成什麼？", idea: "夜市抽獎大轉盤面板、彈珠迷宮底盤、或簡易風力渦輪葉片底座" },
+          { name: "保麗龍球／乒乓球", orig: "桌球運動用球", hint: "極輕質中空球體，容易被微弱氣流吹起或浮在水面，適合什麼互動關卡？", idea: "吹氣浮空射擊標靶、液位浮球指示開關、或夜市賓果抽獎號碼球" },
+          { name: "橡皮擦", orig: "擦除鉛筆筆跡", hint: "高摩擦係數＋具有一定重量與彈性，切塊固定在機構上能發揮什麼作用？", idea: "轉盤減速煞車塊、機台防滑墊腳、或簡易配重平衡塊" },
+          { name: "吸管套／筆蓋", orig: "保護筆尖防止墨水乾掉", hint: "單端封口中空套管，套在轉軸末端或當氣壓發射管能做什麼？", idea: "防止細軸滑脫的限位套筒、小型氣壓火箭彈體、或線材末端保護套" },
+          { name: "鋁箔紙", orig: "包覆食材進烤箱或保溫", hint: "可塑性極佳且具備「導電性」的金屬箔，貼在機關接觸點能做什麼？", idea: "夜市電流急急棒/碰觸警報導電接點、或電池盒簡易導電彈片" }
+        ]
+      }
+    };
+
+    // 37 種生活物品彩色向量插畫 SVG (viewBox 0 0 320 260)
+    const ITEM_SVGS = {
+      "長尾夾": `<g>
+        <polygon points="85,145 235,145 258,218 62,218" fill="#1e293b" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="85" cy="145" r="11" fill="#334155"/>
+        <circle cx="235" cy="145" r="11" fill="#334155"/>
+        <path d="M122,145 L112,72 C110,50 140,46 146,68 L158,145" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M198,145 L208,72 C210,50 180,46 174,68 L162,145" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+        <line x1="90" y1="196" x2="230" y2="196" stroke="#475569" stroke-width="3"/>
+      </g>`,
+      "空寶特瓶": `<g>
+        <rect x="138" y="28" width="44" height="20" rx="4" fill="#0284c7" stroke="#0369a1" stroke-width="3"/>
+        <path d="M142,48 L178,48 L208,90 L208,220 C208,232 198,238 186,238 L134,238 C122,238 112,232 112,220 L112,90 Z" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="4"/>
+        <rect x="112" y="128" width="96" height="44" fill="#38bdf8" fill-opacity="0.5"/>
+        <path d="M126,105 L126,215" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+      </g>`,
+      "泡麵塑膠叉": `<g transform="rotate(-25 160 130)">
+        <rect x="40" y="120" width="145" height="20" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+        <path d="M182,115 L220,104 L268,104 L268,113 L218,113 L218,121 L268,121 L268,130 L218,130 L218,138 L268,138 L268,147 L220,147 L182,136 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+      </g>`,
+      "洗碗海綿": `<g>
+        <polygon points="55,105 195,70 268,115 128,155" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="55,105 128,155 128,195 55,145" fill="#facc15" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="128,155 268,115 268,155 128,195" fill="#eab308" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="55,145 128,195 128,215 55,165" fill="#16a34a" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="128,195 268,155 268,175 128,215" fill="#15803d" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="155" cy="112" r="4" fill="#ca8a04" opacity="0.5"/><circle cx="190" cy="100" r="3" fill="#ca8a04" opacity="0.5"/><circle cx="135" cy="128" r="5" fill="#ca8a04" opacity="0.5"/>
+      </g>`,
+      "免洗紙杯": `<g>
+        <polygon points="95,62 225,62 200,224 120,224" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="160" cy="62" rx="65" ry="14" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>
+        <path d="M108,115 Q160,132 212,115" fill="none" stroke="#ef4444" stroke-width="6"/>
+        <path d="M113,155 Q160,170 207,155" fill="none" stroke="#3b82f6" stroke-width="4"/>
+      </g>`,
+      "氣泡布（防撞袋）": `<g>
+        <rect x="52" y="52" width="216" height="156" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+        <g fill="#ffffff" stroke="#38bdf8" stroke-width="2.5">
+          <circle cx="88" cy="84" r="14"/><circle cx="124" cy="84" r="14"/><circle cx="160" cy="84" r="14"/><circle cx="196" cy="84" r="14"/><circle cx="232" cy="84" r="14"/>
+          <circle cx="88" cy="122" r="14"/><circle cx="124" cy="122" r="14"/><circle cx="160" cy="122" r="14"/><circle cx="196" cy="122" r="14"/><circle cx="232" cy="122" r="14"/>
+          <circle cx="88" cy="160" r="14"/><circle cx="124" cy="160" r="14"/><circle cx="160" cy="160" r="14"/><circle cx="196" cy="160" r="14"/><circle cx="232" cy="160" r="14"/>
+        </g>
+      </g>`,
+      "舊雨傘布": `<g>
+        <path d="M160,40 L160,210 C160,226 182,226 182,210" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+        <path d="M45,140 C45,75 96,45 160,45 C224,45 275,75 275,140 Q245,126 218,140 Q188,126 160,140 Q132,126 102,140 Q72,126 45,140 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+        <path d="M160,45 Q130,90 102,140 M160,45 Q190,90 218,140" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      </g>`,
+      "吸管": `<g>
+        <path d="M105,228 L178,72 L245,52" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M105,228 L178,72 L245,52" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
+        <circle cx="178" cy="72" r="9" fill="#fca5a5"/>
+      </g>`,
+      "鋁箔包（利樂包）": `<g>
+        <rect x="96" y="65" width="96" height="156" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <polygon points="192,65 224,48 224,204 192,221" fill="#fde68a" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="96,65 128,48 224,48 192,65" fill="#fffbeb" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="112" y="102" width="64" height="54" rx="6" fill="#f59e0b"/>
+        <circle cx="144" cy="129" r="14" fill="#ffffff"/>
+      </g>`,
+      "塑膠購物袋": `<g>
+        <path d="M112,92 L112,56 C112,44 128,44 128,56 L128,92 M192,92 L192,56 C192,44 208,44 208,56 L208,92" fill="none" stroke="#fb7185" stroke-width="12" stroke-linecap="round"/>
+        <path d="M88,92 L232,92 L244,218 C244,228 236,234 224,234 L96,234 C84,234 76,228 76,218 Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M115,138 L205,138 M125,164 L195,164" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+      </g>`,
+      "塑膠衣架": `<g>
+        <path d="M160,72 C160,52 184,48 184,66 C184,76 160,82 160,96" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="160,96 276,176 266,192 54,192 44,176" fill="none" stroke="#0284c7" stroke-width="14" stroke-linejoin="round"/>
+      </g>`,
+      "橡皮筋": `<g>
+        <ellipse cx="160" cy="130" rx="92" ry="48" fill="none" stroke="#d97706" stroke-width="16"/>
+        <ellipse cx="160" cy="130" rx="92" ry="48" fill="none" stroke="#fbbf24" stroke-width="8"/>
+        <ellipse cx="166" cy="142" rx="74" ry="34" fill="none" stroke="#b45309" stroke-width="10" transform="rotate(-18 166 142)"/>
+      </g>`,
+      "免洗竹筷": `<g transform="rotate(-20 160 130)">
+        <polygon points="40,104 282,114 282,122 40,120" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+        <polygon points="40,136 282,138 282,146 40,152" fill="#fcd34d" stroke="#b45309" stroke-width="3"/>
+      </g>`,
+      "曬衣夾": `<g>
+        <path d="M70,115 L235,95 L235,120 L145,130 L70,128 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M70,145 L235,165 L235,140 L145,130 L70,132 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="152" cy="130" r="12" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+      </g>`,
+      "原子筆彈簧": `<g transform="rotate(-24 160 130)">
+        <path d="M55,130 C65,98 78,98 85,130 C92,162 105,162 115,130 C125,98 138,98 145,130 C152,162 165,162 175,130 C185,98 198,98 205,130 C212,162 225,162 235,130 C245,98 258,98 265,130" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M55,130 C65,98 78,98 85,130 C92,162 105,162 115,130 C125,98 138,98 145,130 C152,162 165,162 175,130 C185,98 198,98 205,130 C212,162 225,162 235,130 C245,98 258,98 265,130" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+      </g>`,
+      "塑膠尺": `<g transform="rotate(-18 160 130)">
+        <rect x="36" y="108" width="248" height="44" rx="4" fill="#bae6fd" fill-opacity="0.85" stroke="#0284c7" stroke-width="4"/>
+        <path d="M60,108 L60,124 M80,108 L80,118 M100,108 L100,124 M120,108 L120,118 M140,108 L140,124 M160,108 L160,118 M180,108 L180,124 M200,108 L200,118 M220,108 L220,124 M240,108 L240,118 M260,108 L260,124" stroke="#0369a1" stroke-width="3"/>
+      </g>`,
+      "湯匙": `<g transform="rotate(-24 160 130)">
+        <rect x="44" y="122" width="142" height="16" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="3.5"/>
+        <ellipse cx="224" cy="130" rx="46" ry="26" fill="#e2e8f0" stroke="#475569" stroke-width="3.5"/>
+        <ellipse cx="226" cy="130" rx="34" ry="17" fill="#94a3b8" opacity="0.45"/>
+      </g>`,
+      "廢棄光碟片（CD）": `<g>
+        <circle cx="160" cy="130" r="92" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4"/>
+        <polygon points="160,130 92,68 135,44" fill="#a5b4fc" opacity="0.6"/>
+        <polygon points="160,130 228,192 185,216" fill="#f9a8d4" opacity="0.5"/>
+        <circle cx="160" cy="130" r="28" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+        <circle cx="160" cy="130" r="14" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+      </g>`,
+      "瓦楞紙箱": `<g>
+        <polygon points="68,95 160,65 252,95 252,202 160,232 68,202" fill="#d97706" stroke="#78350f" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="68,95 160,125 252,95 160,65" fill="#fbbf24" stroke="#78350f" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="160,125 252,95 252,202 160,232" fill="#b45309" stroke="#78350f" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="112" y1="80" x2="206" y2="110" stroke="#78350f" stroke-width="3"/>
+      </g>`,
+      "衛生紙捲筒（紙芯）": `<g>
+        <ellipse cx="160" cy="70" rx="58" ry="20" fill="#d6d3d1" stroke="#78716c" stroke-width="4"/>
+        <path d="M102,70 L102,195 C102,208 128,218 160,218 C192,218 218,208 218,195 L218,70" fill="#e7e5e4" stroke="#78716c" stroke-width="4"/>
+        <ellipse cx="160" cy="70" rx="44" ry="13" fill="#78716c"/>
+        <path d="M102,112 L218,150 M102,155 L218,192" stroke="#a8a29e" stroke-width="3" stroke-dasharray="6 4"/>
+      </g>`,
+      "名片／廢棄卡片": `<g transform="rotate(-12 160 130)">
+        <rect x="64" y="68" width="192" height="122" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+        <rect x="64" y="92" width="192" height="24" fill="#0284c7"/>
+        <rect x="86" y="136" width="84" height="12" rx="4" fill="#94a3b8"/>
+        <rect x="86" y="156" width="124" height="10" rx="4" fill="#cbd5e1"/>
+      </g>`,
+      "鞋盒": `<g>
+        <rect x="62" y="92" width="196" height="118" rx="4" fill="#fca5a5" stroke="#991b1b" stroke-width="4"/>
+        <rect x="52" y="68" width="216" height="34" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+        <rect x="122" y="130" width="76" height="32" rx="4" fill="#ffffff" stroke="#991b1b" stroke-width="2.5"/>
+      </g>`,
+      "L型透明資料夾": `<g>
+        <polygon points="78,42 222,42 222,218 78,218" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="4"/>
+        <path d="M98,68 L202,68 L202,196 L98,196 Z" fill="#ffffff" fill-opacity="0.7" stroke="#7dd3fc" stroke-width="2"/>
+        <path d="M222,102 C210,102 210,126 222,126" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+      </g>`,
+      "鐵鋁罐拉環": `<g>
+        <rect x="108" y="42" width="104" height="176" rx="48" fill="#cbd5e1" stroke="#475569" stroke-width="5"/>
+        <circle cx="160" cy="94" r="28" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+        <ellipse cx="160" cy="166" rx="24" ry="26" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+      </g>`,
+      "塑膠瓶蓋": `<g>
+        <ellipse cx="160" cy="158" rx="82" ry="34" fill="#0284c7" stroke="#0369a1" stroke-width="4"/>
+        <rect x="78" y="102" width="164" height="56" fill="#0ea5e9" stroke="#0369a1" stroke-width="4"/>
+        <ellipse cx="160" cy="102" rx="82" ry="34" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/>
+        <path d="M98,124 L98,158 M118,132 L118,168 M140,136 L140,174 M160,136 L160,174 M180,136 L180,174 M202,132 L202,168 M222,124 L222,158" stroke="#0369a1" stroke-width="3"/>
+      </g>`,
+      "冰棒棍": `<g transform="rotate(-22 160 130)">
+        <rect x="44" y="108" width="232" height="44" rx="22" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+        <line x1="78" y1="122" x2="240" y2="122" stroke="#f59e0b" stroke-width="3" opacity="0.5"/>
+        <line x1="92" y1="138" x2="215" y2="138" stroke="#f59e0b" stroke-width="3" opacity="0.5"/>
+      </g>`,
+      "迴紋針": `<g transform="rotate(-20 160 130)">
+        <path d="M95,112 L228,112 C256,112 256,158 228,158 L84,158 C48,158 48,96 84,96 L216,96" fill="none" stroke="#64748b" stroke-width="11" stroke-linecap="round"/>
+      </g>`,
+      "報紙／牛皮紙": `<g>
+        <rect x="64" y="54" width="192" height="152" rx="4" fill="#f5f5f4" stroke="#57514c" stroke-width="4"/>
+        <rect x="82" y="72" width="156" height="26" fill="#44403c"/>
+        <rect x="82" y="110" width="72" height="62" fill="#d6d3d1" stroke="#78716c" stroke-width="2"/>
+        <path d="M168,114 L238,114 M168,130 L238,130 M168,146 L238,146 M168,162 L238,162 M82,184 L238,184" stroke="#78716c" stroke-width="5" stroke-linecap="round"/>
+      </g>`,
+      "彈珠": `<g>
+        <circle cx="160" cy="130" r="82" fill="#0ea5e9" stroke="#0369a1" stroke-width="4"/>
+        <path d="M110,92 C145,110 175,160 210,178" fill="none" stroke="#bae6fd" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+        <path d="M128,74 C155,104 165,154 195,188" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="128" cy="88" r="14" fill="#ffffff" opacity="0.75"/>
+      </g>`,
+      "指尖陀螺／軸承": `<g>
+        <circle cx="160" cy="70" r="32" fill="#6366f1" stroke="#312e81" stroke-width="4"/>
+        <circle cx="106" cy="166" r="32" fill="#6366f1" stroke="#312e81" stroke-width="4"/>
+        <circle cx="214" cy="166" r="32" fill="#6366f1" stroke="#312e81" stroke-width="4"/>
+        <circle cx="160" cy="134" r="38" fill="#818cf8" stroke="#312e81" stroke-width="4"/>
+        <circle cx="160" cy="70" r="14" fill="#cbd5e1" stroke="#312e81" stroke-width="3"/>
+        <circle cx="106" cy="166" r="14" fill="#cbd5e1" stroke="#312e81" stroke-width="3"/>
+        <circle cx="214" cy="166" r="14" fill="#cbd5e1" stroke="#312e81" stroke-width="3"/>
+        <circle cx="160" cy="134" r="16" fill="#e2e8f0" stroke="#312e81" stroke-width="3"/>
+      </g>`,
+      "塑膠水瓶蓋": `<g>
+        <ellipse cx="160" cy="158" rx="82" ry="34" fill="#dc2626" stroke="#991b1b" stroke-width="4"/>
+        <rect x="78" y="102" width="164" height="56" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+        <ellipse cx="160" cy="102" rx="82" ry="34" fill="#f87171" stroke="#991b1b" stroke-width="4"/>
+        <path d="M98,124 L98,158 M118,132 L118,168 M140,136 L140,174 M160,136 L160,174 M180,136 L180,174 M202,132 L202,168 M222,124 L222,158" stroke="#991b1b" stroke-width="3"/>
+      </g>`,
+      "牙籤": `<g transform="rotate(-24 160 130)">
+        <polygon points="40,130 72,123 248,123 280,130 248,137 72,137" fill="#fde68a" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="72" y1="123" x2="72" y2="137" stroke="#d97706" stroke-width="2"/>
+        <line x1="248" y1="123" x2="248" y2="137" stroke="#d97706" stroke-width="2"/>
+      </g>`,
+      "紙盤": `<g>
+        <circle cx="160" cy="130" r="96" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+        <circle cx="160" cy="130" r="68" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+      </g>`,
+      "保麗龍球／乒乓球": `<g>
+        <circle cx="160" cy="130" r="80" fill="#fb923c" stroke="#c2410c" stroke-width="4"/>
+        <circle cx="132" cy="96" r="20" fill="#fed7aa" opacity="0.7"/>
+        <text x="160" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">★★★</text>
+      </g>`,
+      "橡皮擦": `<g>
+        <polygon points="68,145 178,76 254,114 144,185" fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="68,145 144,185 144,218 68,178" fill="#e2e8f0" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="144,185 254,114 254,147 144,218" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="104,122 178,76 254,114 180,162" fill="#2563eb" stroke="#0f172a" stroke-width="3"/>
+      </g>`,
+      "吸管套／筆蓋": `<g transform="rotate(-22 160 130)">
+        <path d="M84,112 L222,112 C238,112 246,120 246,130 C246,140 238,148 222,148 L84,148 Z" fill="#10b981" stroke="#047857" stroke-width="4"/>
+        <path d="M98,112 L98,98 L175,98" fill="none" stroke="#047857" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`,
+      "鋁箔紙": `<g>
+        <rect x="48" y="96" width="224" height="72" rx="18" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+        <ellipse cx="66" cy="132" rx="18" ry="36" fill="#94a3b8" stroke="#475569" stroke-width="4"/>
+        <ellipse cx="66" cy="132" rx="8" ry="18" fill="#334155"/>
+        <path d="M110,168 L254,168 L272,216 L128,216 Z" fill="#e2e8f0" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>
+      </g>`
+    };
+
+    let currentEd = "ed1";
+    let currentIdx = 0;
+    let showIdea = false;
+
+    const editionTabs = document.getElementById("editionTabs");
+    const slideBadge = document.getElementById("slideBadge");
+    const exampleTag = document.getElementById("exampleTag");
+    const visualPane = document.getElementById("visualPane");
+    const itemTitle = document.getElementById("itemTitle");
+    const origUse = document.getElementById("origUse");
+    const teacherHint = document.getElementById("teacherHint");
+    const ideaBox = document.getElementById("ideaBox");
+    const ideaLabel = document.getElementById("ideaLabel");
+    const ideaText = document.getElementById("ideaText");
+    const navStatus = document.getElementById("navStatus");
+    const itemList = document.getElementById("itemList");
+    const toggleIdeaBtn = document.getElementById("toggleIdeaBtn");
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function renderSlide() {
+      const ed = EDITIONS[currentEd];
+      const item = ed.items[currentIdx];
+      const isEx = Boolean(item.isExample);
+      const reveal = isEx || showIdea;
+
+      slideBadge.textContent = `第 ${pad2(currentIdx + 1)} 題 / 10`;
+      exampleTag.classList.toggle("show", isEx);
+      visualPane.innerHTML = `<svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">${ITEM_SVGS[item.name] || ""}</svg>`;
+      itemTitle.textContent = item.name;
+      origUse.textContent = item.orig;
+      teacherHint.textContent = item.hint;
+
+      ideaBox.classList.toggle("hidden-idea", !reveal);
+      if (reveal) {
+        ideaLabel.textContent = isEx ? "示範額外功用（手冊已填寫）" : "賦予它的額外功用（創客點子參考）";
+        ideaText.textContent = item.idea;
+      } else {
+        ideaLabel.textContent = "賦予它的額外功用（討論中，先不劇透）";
+        ideaText.textContent = "請學生思考後填寫於手冊 P.06（按空白鍵或上方按鈕顯示參考點子）";
+      }
+
+      toggleIdeaBtn.textContent = showIdea ? "🙈 隱藏參考延伸點子 (Space)" : "💡 顯示參考延伸點子 (Space)";
+      navStatus.innerHTML = `${ed.title} — 第 <strong>${currentIdx + 1}</strong> / 10 項`;
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const ed = EDITIONS[currentEd];
+      itemList.innerHTML = "";
+      ed.items.forEach((it, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "item-btn" + (idx === currentIdx ? " active" : "");
+        btn.innerHTML = `<span class="no">${pad2(idx + 1)}</span><span>${it.name}${it.isExample ? "（範例）" : ""}</span>`;
+        btn.onclick = () => { currentIdx = idx; showIdea = false; renderSlide(); };
+        itemList.appendChild(btn);
+      });
+    }
+
+    editionTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentEd = btn.dataset.ed;
+      currentIdx = 0;
+      showIdea = false;
+      renderSlide();
+    });
+
+    document.getElementById("prevBtn").onclick = () => {
+      currentIdx = (currentIdx - 1 + 10) % 10;
+      showIdea = false;
+      renderSlide();
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      currentIdx = (currentIdx + 1) % 10;
+      showIdea = false;
+      renderSlide();
+    };
+    toggleIdeaBtn.onclick = () => {
+      showIdea = !showIdea;
+      renderSlide();
+    };
+    document.getElementById("fullscreenBtn").onclick = () => {
+      document.body.classList.toggle("fullscreen-mode");
+    };
+
+    document.getElementById("downloadPngBtn").onclick = () => {
+      const item = EDITIONS[currentEd].items[currentIdx];
+      const safeName = item.name.replace(/[\\/:*?"<>|]/g, "_");
+      const svgEl = visualPane.querySelector("svg");
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1280;
+        canvas.height = 1040;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = `${currentEd}_${pad2(currentIdx + 1)}_${safeName}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      };
+      img.src = url;
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+      else if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      else if (e.key === " ") { e.preventDefault(); toggleIdeaBtn.click(); }
+      else if (e.key === "Escape") document.body.classList.remove("fullscreen-mode");
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師投影用｜28項機械與結構構造提示猜謎機（核心一 1-3）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: #8b5cf6;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .edition-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+    .stage-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+
+    .slide-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      border: 4px solid #334155;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 22px;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-badge {
+      position: absolute;
+      top: 16px;
+      left: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 8px;
+      z-index: 2;
+    }
+    .orig-no-tag {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .visual-pane {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .visual-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: crisp-edges;
+    }
+    .visual-pane svg {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+    }
+
+    .info-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 34px;
+      justify-content: space-between;
+    }
+    .hints-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hint-card {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      transition: all 0.2s;
+    }
+    .hint-card.locked {
+      background: #f8fafc;
+      border-left-color: #cbd5e1;
+      color: #94a3b8;
+    }
+    .hint-label { font-size: 11.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 2px; }
+    .hint-card.locked .hint-label { color: #64748b; }
+    .hint-text { font-size: 15.5px; font-weight: 700; color: #1e293b; line-height: 1.35; }
+    .hint-card.locked .hint-text { color: #94a3b8; font-size: 14px; font-style: italic; }
+
+    .answer-box {
+      background: #fefce8;
+      border: 2px dashed #eab308;
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .answer-box.hidden-ans { background: #f8fafc; border-color: #cbd5e1; }
+    .ans-row { font-size: 15px; line-height: 1.4; color: #713f12; }
+    .ans-row strong { color: #92400e; }
+    .answer-box.hidden-ans .ans-content { display: none; }
+    .ans-placeholder { display: none; color: #94a3b8; font-size: 14.5px; font-style: italic; font-weight: 600; }
+    .answer-box.hidden-ans .ans-placeholder { display: block; }
+
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-status { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .nav-status strong { color: var(--text); font-size: 18px; }
+
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar h2 { font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .item-list { display: flex; flex-direction: column; gap: 6px; }
+    .item-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .item-btn:hover { border-color: var(--accent); }
+    .item-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .item-btn .no { font-weight: 900; min-width: 28px; }
+    .hint-footer { font-size: 12px; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 8px; margin-top: auto; }
+
+    body.fullscreen-mode header, body.fullscreen-mode .sidebar { display: none; }
+    body.fullscreen-mode main { grid-template-columns: 1fr; max-width: 100%; padding: 12px; }
+    body.fullscreen-mode .slide-card { max-height: calc(100vh - 120px); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">核心一 (3) 教師投影</span>
+      <h1>28 項機械與結構構造｜三提示句猜謎機</h1>
+    </div>
+    <div class="edition-tabs" id="editionTabs">
+      <button class="tab-btn active" data-ed="ed1">第一版｜浮力裝置 (7題)</button>
+      <button class="tab-btn" data-ed="ed2">第二版｜彈射工具 (7題)</button>
+      <button class="tab-btn" data-ed="ed3">第三版｜動力器具 (7題)</button>
+      <button class="tab-btn" data-ed="ed4">第四版｜結構工程 (7題)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="nextHintBtn">💬 給下一個提示句 (H)</button>
+          <button class="btn" id="showAllHintsBtn">📢 顯示全部 3 提示</button>
+          <button class="btn btn-gold" id="toggleAnsBtn">👁️ 揭曉名稱・原理・作用 (Space)</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" id="fullscreenBtn">⛶ 全螢幕投影</button>
+        </div>
+      </div>
+
+      <div class="slide-card">
+        <div class="slide-badge" id="slideBadge">構造題 #01</div>
+        <div class="orig-no-tag" id="origNoTag">原圖編號：#01</div>
+
+        <div class="visual-pane" id="visualPane"></div>
+
+        <div class="info-pane">
+          <div class="hints-group">
+            <div class="hint-card" id="hint1">
+              <div class="hint-label">提示句 1（外觀與組成特徵）</div>
+              <div class="hint-text" id="hint1Text"></div>
+            </div>
+            <div class="hint-card" id="hint2">
+              <div class="hint-label">提示句 2（受力或運動方式）</div>
+              <div class="hint-text" id="hint2Text"></div>
+            </div>
+            <div class="hint-card" id="hint3">
+              <div class="hint-label">提示句 3（生活或工程應用聯想）</div>
+              <div class="hint-text" id="hint3Text"></div>
+            </div>
+          </div>
+
+          <div class="answer-box" id="answerBox">
+            <div class="ans-placeholder">🔒 請學生先寫下「構造名稱、科學原理、工程作用」後，按 Space 揭曉答案</div>
+            <div class="ans-content">
+              <div class="ans-row"><strong>1. 構造名稱：</strong><span id="ansName"></span></div>
+              <div class="ans-row"><strong>2. 科學原理：</strong><span id="ansPrinciple"></span></div>
+              <div class="ans-row"><strong>3. 工程作用：</strong><span id="ansFunction"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn" id="prevBtn">⬅️ 上一題 (←)</button>
+        <div class="nav-status" id="navStatus">第一版｜浮力裝置 — 第 <strong>1</strong> / 7 題</div>
+        <button class="btn btn-primary" id="nextBtn">下一題 (→) ➡️</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>本版 7 項構造題庫</h2>
+      <div class="item-list" id="itemList"></div>
+      <div class="hint-footer">
+        💡 <strong>課堂操作流程：</strong><br />
+        1. 切換至該班版本（P.08 對應 #01～#04，P.09 對應 #05～#07）。<br />
+        2. 按 <strong>H</strong> 鍵逐條放出 3 個提示句，讓學生推論填寫手冊。<br />
+        3. 按 <strong>Space</strong> 鍵公布名稱、原理與作用！
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // 第 28 號原創構造 SVG：曲柄滑塊往復機構
+    const STRUCT_28_SVG = `<svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="320" height="230" fill="#ffffff"/>
+      <!-- 黑色滑槽導軌底座 -->
+      <rect x="135" y="128" width="195" height="32" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+      <rect x="155" y="138" width="160" height="12" rx="3" fill="#475569"/>
+      <!-- 導軌孔洞 -->
+      <circle cx="150" cy="144" r="3" fill="#94a3b8"/><circle cx="318" cy="144" r="3" fill="#94a3b8"/>
+      <!-- 黑色底座支架 -->
+      <rect x="40" y="122" width="105" height="44" rx="5" fill="#1e293b"/>
+      <!-- 黃色大齒輪轉盤 -->
+      <circle cx="92" cy="135" r="56" fill="#facc15" stroke="#eab308" stroke-width="5" stroke-dasharray="10 5"/>
+      <circle cx="92" cy="135" r="46" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+      <circle cx="92" cy="135" r="10" fill="#1e293b"/>
+      <!-- 藍色滑塊 -->
+      <rect x="225" y="118" width="54" height="52" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+      <circle cx="252" cy="144" r="6" fill="#ef4444"/>
+      <!-- 偏心紅插銷與連桿臂 -->
+      <line x1="126" y1="112" x2="252" y2="144" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/>
+      <line x1="126" y1="112" x2="252" y2="144" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="126" cy="112" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+      <circle cx="252" cy="144" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+      <!-- 運動箭頭提示 -->
+      <path d="M235,96 L285,96" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="285,90 297,96 285,102" fill="#ef4444"/>
+      <polygon points="235,90 223,96 235,102" fill="#ef4444"/>
+    </svg>`;
+
+    const EDITIONS = {
+      ed1: {
+        title: "第一版｜浮力裝置",
+        items: [
+          {
+            origId: 1, name: "椅子 (Chair)",
+            hints: [
+              "沒有任何齒輪或輪子，由四隻垂直立柱與平坦的方形頂面組成。",
+              "上方承受向下壓力時，重量會平均分散到四個角落的立柱傳遞至地面。",
+              "你在教室或家裡每天都會用到它，用來讓人休息承重的生活家具。"
+            ],
+            principle: "四點支撐與垂直柱體壓力分散（靜力平衡）",
+            func: "提供穩定平坦的承重平台，支撐重量不易傾倒。"
+          },
+          {
+            origId: 2, name: "建築鷹架 (Scaffolding)",
+            hints: [
+              "外型像一座雙層立體方格籠，四面都鎖有垂直立柱與水平橫桿。",
+              "多層閉合的矩形框架彼此拉住，遇到側向推擠或重壓都不易歪斜。",
+              "大樓外牆施工、粉刷或維修高處時，工人會站上去的臨時高架結構。"
+            ],
+            principle: "多層立方桁架結構抗壓與抗扭轉變形（結構剛性）",
+            func: "提供高處安全作業平台並承受多方向載重。"
+          },
+          {
+            origId: 3, name: "平衡木 (Balance beam)",
+            hints: [
+              "左右兩側各有一片平躺著地的黃色大圓輪當底座，中間架起一條細長橫樑。",
+              "大圓輪把接地支撐面積放大、重心壓低，讓中間細窄的橫樑穩穩立著。",
+              "奧運體操項目中，選手必須在這種高架細長橫樑上行走與翻滾不掉落。"
+            ],
+            principle: "擴大底面積提升穩定角、跨距橫樑靜力平衡",
+            func: "提供寬跨距且底座穩固的橫樑支撐結構。"
+          },
+          {
+            origId: 4, name: "名片架 (Card holder)",
+            hints: [
+              "沒有任何轉動零件，是由底座與兩側斜向擋塊夾出一道長長的凹槽。",
+              "利用前後擋塊形成三點接觸，把輕薄的方形紙片穩穩斜立起來。",
+              "辦公桌或櫃檯上常見的小底座，專門用來直立展示聯絡資訊卡。"
+            ],
+            principle: "三點接觸支撐與重心投影落於支撐面內",
+            func: "將扁平薄片以固定傾角直立固定，方便展示與拿取。"
+          },
+          {
+            origId: 5, name: "珠寶盒 (Jewelry box)",
+            hints: [
+              "上下夾著兩個一樣大的黃色圓盤，中間藏著一個封閉的黑色方盒空間。",
+              "轉動上層黃色圓盤時，可以開闔或錯開露出內部的收納夾層。",
+              "房間梳妝台上常用來收藏珍貴戒指、耳環與項鍊的精緻小盒。"
+            ],
+            principle: "同軸平面旋轉與密閉收納空間設計",
+            func: "利用旋轉機構開闔蓋面，保護並收納內部小型物品。"
+          },
+          {
+            origId: 7, name: "不倒翁 (Tumbler)",
+            hints: [
+              "左右兩側各裝了一個直立的黃色大圓輪，中間黑色框架的重心壓在最底端。",
+              "輕輕推它一下，它會前後來回晃動滾轉，但很快又自己擺正回到原位。",
+              "就像小時候推不倒的圓底民俗玩具，重心越低越不容易翻覆！"
+            ],
+            principle: "低重心與弧形接觸面回復力矩（穩度平衡）",
+            func: "受外力傾倒時能靠重力產生的回復力矩自動歸位。"
+          },
+          {
+            origId: 12, name: "夾子 (Foldback clip)",
+            hints: [
+              "上下兩片黑色長方框在後端用關節連在一起，前端張開成一個咬合開口。",
+              "按壓後方連桿時，前端上下片會緊密閉合，牢牢咬住中間的物品。",
+              "書桌上整理一疊厚考卷或文件時，最常用來固定紙張的文具機構。"
+            ],
+            principle: "槓桿夾持力臂放大與接觸靜摩擦力",
+            func: "透過開合機構產生夾緊力，固定多張紙張或薄板。"
+          }
+        ]
+      },
+      ed2: {
+        title: "第二版｜彈射工具",
+        items: [
+          {
+            origId: 9, name: "投石機 (Catapult)",
+            hints: [
+              "底座呈三角形斜架，上方伸出一根長手臂，末端頂著一個黃色圓盤。",
+              "快速壓下短臂端時，長臂端會繞著支點高速向上甩起並將物體甩飛出去。",
+              "古代攻城戰爭時，用來把沉重石塊拋向高牆內的遠距發射機械！"
+            ],
+            principle: "槓桿原理（以短力臂換取長力臂的高拋射線速度）",
+            func: "將下壓或彈性儲能轉換為斜向上的拋射動能。"
+          },
+          {
+            origId: 13, name: "畫圓器 (Compass)",
+            hints: [
+              "由兩根細長積木在一端相交成活動樞軸，另一端設有可插筆的固定孔。",
+              "把其中一腳定在紙面當中心點，旋轉另一端就能掃出等距離的封閉曲線。",
+              "數學幾何作圖課必備，用來精準繪製正圓與量取等長線段的工具！"
+            ],
+            principle: "定半徑定軸旋轉（距中心等距之點集合軌跡）",
+            func: "精準控制半徑並繞圓心旋轉繪製圓形或測量等距。"
+          },
+          {
+            origId: 8, name: "剪刀 (Scissors)",
+            hints: [
+              "兩根長桿在中央用紅色插銷交叉成「X」型，形成左右兩個對稱的張合開口。",
+              "手握一端用力合攏時，另一端就會同步交叉閉合產生強大的集中切力。",
+              "美勞課裁切紙張、布料或棉線時，雙指套入操作的手持工具！"
+            ],
+            principle: "雙槓桿共支點交叉剪切原理（力臂省力設計）",
+            func: "集中兩側施力於交叉點，切斷或夾緊薄片材料。"
+          },
+          {
+            origId: 10, name: "胡桃鉗 (Nutcracker)",
+            hints: [
+              "長條底座上裝了藍色大齒輪與紅色小齒輪咬合，並配合上下夾合連桿。",
+              "將抗力物體放在靠近支點的夾口處，用長手柄下壓就能產生極大壓碎力。",
+              "西方聖誕節經典的木偶造型機械，專門用來壓破堅硬的圓形堅果外殼！"
+            ],
+            principle: "第二類省力槓桿結合齒輪減速增扭原理",
+            func: "大幅放大手部施力，壓碎堅硬外殼或進行高壓力夾緊。"
+          },
+          {
+            origId: 20, name: "齒輪傳動（同向旋轉） (Compound gear train: clockwise)",
+            hints: [
+              "方正的黑色機箱裡，串接了藍、紅、黃多顆不同大小的齒輪組。",
+              "請仔細數內部齒輪咬合的次數！當你轉動一側，另一側的大輪會怎麼轉？",
+              "屬於複合齒輪系，能達成減速增力且頭尾兩端維持「相同方向」旋轉！"
+            ],
+            principle: "複合齒輪系偶數次嚙合反轉（負負得正達成同向旋轉）",
+            func: "在有限空間內調整轉速比，並維持輸入與輸出軸同向旋轉。"
+          },
+          {
+            origId: 21, name: "齒輪傳動（反向旋轉） (Compound gear train: counter-clockwise)",
+            hints: [
+              "外觀與第 20 題幾乎一樣，一樣有黃色與藍色大輪，以及紅色的手搖小曲柄。",
+              "但內部多了一次或少了一次齒輪咬合，導致兩端大輪轉動方向剛好「相反」！",
+              "屬於複合齒輪系，常應用在需要輸出軸與輸入軸反向對轉的機構中。"
+            ],
+            principle: "複合齒輪系奇數次嚙合（每次咬合轉向反轉一次）",
+            func: "在減速／增扭的同時，反轉輸出軸的旋轉方向。"
+          },
+          {
+            origId: 26, name: "變速齒輪箱－減速／加速 (Gearbox low speed / high speed)",
+            hints: [
+              "兩顆藍色大齒輪與紅色小齒輪被完整鎖在方正的黑色箱體內。",
+              "從紅色小輪輸入會讓藍輪「變慢但超有力」；反過來從藍輪輸入則會「變超快」！",
+              "就像汽機車或電動工具裡，用來切換高速檔與低速高扭力檔的核心箱體。"
+            ],
+            principle: "齒輪比正反接切換（小帶大減速增扭 vs. 大帶小加速減扭）",
+            func: "保護轉軸不偏擺，並依需求提供加速或減速兩種動力輸出。"
+          }
+        ]
+      },
+      ed3: {
+        title: "第三版｜動力器具",
+        items: [
+          {
+            origId: 6, name: "大陀螺／小陀螺 (Spinning top)",
+            hints: [
+              "將黃、藍、紅大小不同的齒輪與圓盤套在同一根中軸上，旁邊還有一個藍色小組合。",
+              "用手指快速扭轉中軸放開，這個對稱轉體就能直立在桌面上持續旋轉不倒！",
+              "一大一小成雙對比的經典傳統童玩，轉速越快站得越穩。"
+            ],
+            principle: "角動量守恆與進動效應（高速旋轉維持轉軸穩定）",
+            func: "展現旋轉慣性穩定現象，也可作為多段同軸配重轉子。"
+          },
+          {
+            origId: 11, name: "手推車 (Handcart)",
+            hints: [
+              "L 型的載貨直角框架下方裝了一顆藍色輪子，上方則是斜向延伸的握把架。",
+              "往後傾斜抬起時，重物壓在底座上，靠單輪或雙輪滾動大幅省力。",
+              "物流人員、倉庫或大賣場用來搬運一疊疊紙箱貨物的斜推式搬運具！"
+            ],
+            principle: "槓桿省力抬升結合輪軸滾動摩擦",
+            func: "利用輪子取代地面拖行，輕鬆搬運重物。"
+          },
+          {
+            origId: 14, name: "小汽車 (Vehicle)",
+            hints: [
+              "前面是一顆紅色小輪，後面是兩顆黃色大輪，中間由細長底盤連接。",
+              "三點著地的輪軸配置讓整個機體能平穩貼地、低阻力地向前滑行。",
+              "馬路上天天都看得到的地面輪式交通載具縮影！"
+            ],
+            principle: "輪軸滾動摩擦與車體重心配置",
+            func: "提供低阻力的地面移動載具，承載物體平順前進。"
+          },
+          {
+            origId: 16, name: "測距儀 (Measuring wheel)",
+            hints: [
+              "底座夾著一顆貼地的黃色大圓輪，上方高高豎起一根長長的直立推桿。",
+              "推著它在地面沿著路徑滾動，只要計算圓輪轉了幾圈就能換算出總長度！",
+              "學校操場畫跑道、道路工程或警察現場勘查時常推著走的滾輪工具。"
+            ],
+            principle: "圓周長滾動計數原理（距離 ＝ 輪周長 × 轉動圈數）",
+            func: "將直線或曲線路徑長度轉換為輪子轉動圈數進行量測。"
+          },
+          {
+            origId: 17, name: "齒輪傳動－反向 (Simple gear train: counter-clockwise)",
+            hints: [
+              "圖中共有三顆黃色與紅色齒輪排成平面一列，注意每顆齒輪上都有紅色插銷標記！",
+              "觀察相鄰咬合的齒輪：當左輪順時針轉時，緊貼咬合的下一顆齒輪會往哪邊轉？",
+              "這是用來觀察最基礎平面齒輪列「轉向改變」的教學模型。"
+            ],
+            principle: "平面齒輪嚙合轉向傳遞（相鄰兩輪轉向必相反）",
+            func: "傳遞旋轉動力至平行軸並反轉輸出轉向。"
+          },
+          {
+            origId: 18, name: "齒輪傳動－正向 (Simple gear train: clockwise)",
+            hints: [
+              "左邊是藍色大齒輪、中間紅色小齒輪、右邊黃色大齒輪排成一排。",
+              "透過中間小紅輪當「橋樑」後，頭尾兩顆大齒輪的轉動方向竟然變成一樣了！",
+              "利用奇數顆齒輪串聯，讓頭尾兩端維持相同轉向的平面傳動組。"
+            ],
+            principle: "惰輪（Idler Gear）原理：不改變頭尾速比，但讓頭尾同向旋轉",
+            func: "跨越較長軸距傳遞動力，並維持輸入與輸出輪同向旋轉。"
+          },
+          {
+            origId: 25, name: "推推樂 (Connecting rod)",
+            hints: [
+              "兩根平行的黑色長軌道中間，夾著兩片並排的黃色大圓輪與移動桿。",
+              "沿著軌道方向前後施力時，雙輪會帶著連桿沿著直線軌道來回滑動。",
+              "像火車車輪連桿一樣，能沿著固定軌道來回推進的趣味滑行機構。"
+            ],
+            principle: "平行雙軌約束與連桿直線推進",
+            func: "引導機構沿著單一軌道方向平順來回推進。"
+          }
+        ]
+      },
+      ed4: {
+        title: "第四版｜結構工程",
+        items: [
+          {
+            origId: 15, name: "帆船 (Sailboat)",
+            hints: [
+              "底部由兩顆平躺的黃色大圓輪構成寬闊底座，上方垂直立起藍色與紅色大齒輪塔架。",
+              "這座構造如果加上一片迎風豎立的薄板（風帆），就能靠氣流推著底座在水面或地面滑行！",
+              "古代航海家不靠引擎與汽油，純粹利用自然風力跨越大海的交通工具！"
+            ],
+            principle: "流體風壓推力與氣動力分解（迎風面受力前進）",
+            func: "收集風能轉換為水平前進推力，驅動載具移動。"
+          },
+          {
+            origId: 19, name: "齒輪變速條 (Gear ratio rack/system)",
+            hints: [
+              "長方形黑色底座裡，裝著平躺與斜立／垂直交錯的黃色大輪與紅色小齒輪。",
+              "透過大小不同的齒輪互相咬合，能在傳遞動力的同時大幅改變轉速比例。",
+              "就像手動調速器或機械裝置裡，用來改變快慢節奏的齒輪組合模組。"
+            ],
+            principle: "多齒數齒輪比調速與垂直／交錯軸嚙合傳動",
+            func: "同時完成轉速比例調整與旋轉平面方向轉換。"
+          },
+          {
+            origId: 22, name: "天秤 (Balance)",
+            hints: [
+              "中央有一根垂直立柱當支點，上方橫架著左右完全對稱的等臂橫樑。",
+              "左右兩端各掛著相等的黃色圓盤，只要兩邊重量一樣就會停在水平位置。",
+              "理化實驗室裡用來精準比較兩物體質量是否相等的經典量測工具！"
+            ],
+            principle: "等臂槓桿力矩平衡原理（左力矩 ＝ 右力矩）",
+            func: "比較未知物體與標準砝碼的質量大小。"
+          },
+          {
+            origId: 23, name: "翹翹板 (Seesaw)",
+            hints: [
+              "底座中間有一個紅色齒輪與支點軸，上方長橫樑左右兩側都能上下擺動。",
+              "當左邊往下壓到底時，右邊就會高高抬起；換右邊下壓，左邊就升起來。",
+              "公園兒童遊戲區裡，需要兩個人面對面坐著一上一下互動的遊樂設施！"
+            ],
+            principle: "中心支點等臂槓桿交替力矩擺動",
+            func: "將單側下壓力量轉換為另一側向上抬升的往復擺動。"
+          },
+          {
+            origId: 24, name: "風車 (Windmill)",
+            hints: [
+              "直立的高塔支架上，垂直掛著兩片可旋轉的黃色大圓輪與側邊曲柄。",
+              "上方大輪受外力轉動時，會透過軸桿與齒輪把旋轉動能往下傳遞作功。",
+              "荷蘭鄉間常見這種利用氣流吹動高處大輪來抽水或磨穀物的建築！"
+            ],
+            principle: "風能轉換旋轉動能與垂直輪軸傳動",
+            func: "將氣流吹動的旋轉動能向下傳遞以驅動機械作功。"
+          },
+          {
+            origId: 27, name: "攪拌器 (Mixer)",
+            hints: [
+              "四腳方桌上方裝了兩顆緊密咬合的水平黃色大齒輪，中央伸出垂直轉軸。",
+              "轉動其中一顆齒輪時，兩組軸心會快速同步反向旋轉，讓中間產生強烈漩渦。",
+              "烘焙做蛋糕打發蛋白、或廚房打蛋混和麵糊時常使用的工具！"
+            ],
+            principle: "雙軸齒輪同步反向旋轉混和（增加流體剪切與對流）",
+            func: "高速帶動雙轉軸旋轉，均勻攪拌液體或粉體材料。"
+          },
+          {
+            origId: 28, name: "曲柄滑塊往復機構 (★ 第 28 個原創構造)",
+            hints: [
+              "左邊有一個黃色大圓盤轉動，邊緣偏心紅點拉著連桿，連著右邊導軌上的藍色滑塊。",
+              "當你一直順時針轉動黃色圓盤，藍色滑塊卻只會在軌道裡「前後來回直線滑動」！",
+              "這是蒸汽火車車輪連桿、汽車引擎活塞或夜市彈珠推桿的核心運動轉換機構！"
+            ],
+            principle: "曲柄滑塊運動轉換（將等速圓周運動轉換為直線往復運動）",
+            func: "不需反轉馬達方向，即可持續產生前後推拉或往復撞擊動作。"
+          }
+        ]
+      }
+    };
+
+    let currentEd = "ed1";
+    let currentIdx = 0;
+    let revealedHints = 0; // 0..3
+    let showAns = false;
+
+    const editionTabs = document.getElementById("editionTabs");
+    const slideBadge = document.getElementById("slideBadge");
+    const origNoTag = document.getElementById("origNoTag");
+    const visualPane = document.getElementById("visualPane");
+    const hintCards = [
+      { card: document.getElementById("hint1"), text: document.getElementById("hint1Text") },
+      { card: document.getElementById("hint2"), text: document.getElementById("hint2Text") },
+      { card: document.getElementById("hint3"), text: document.getElementById("hint3Text") }
+    ];
+    const answerBox = document.getElementById("answerBox");
+    const ansName = document.getElementById("ansName");
+    const ansPrinciple = document.getElementById("ansPrinciple");
+    const ansFunction = document.getElementById("ansFunction");
+    const navStatus = document.getElementById("navStatus");
+    const itemList = document.getElementById("itemList");
+    const toggleAnsBtn = document.getElementById("toggleAnsBtn");
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function renderSlide() {
+      const ed = EDITIONS[currentEd];
+      const item = ed.items[currentIdx];
+
+      slideBadge.textContent = `構造題 #${pad2(currentIdx + 1)}`;
+      origNoTag.textContent = item.origId === 28 ? "原創設計：#28" : `圖庫編號：#${pad2(item.origId)}`;
+
+      if (item.origId === 28) {
+        visualPane.innerHTML = STRUCT_28_SVG;
+      } else {
+        visualPane.innerHTML = `<img src="images/struct_${pad2(item.origId)}.jpg" alt="構造 #${pad2(item.origId)}" />`;
+      }
+
+      hintCards.forEach((h, i) => {
+        const unlocked = i < revealedHints;
+        h.card.classList.toggle("locked", !unlocked);
+        h.text.textContent = unlocked ? item.hints[i] : `（按 H 鍵或上方按鈕放出第 ${i + 1} 個提示句）`;
+      });
+
+      answerBox.classList.toggle("hidden-ans", !showAns);
+      ansName.textContent = item.name;
+      ansPrinciple.textContent = item.principle;
+      ansFunction.textContent = item.func;
+
+      toggleAnsBtn.textContent = showAns ? "🙈 隱藏答案 (Space)" : "👁️ 揭曉名稱・原理・作用 (Space)";
+      navStatus.innerHTML = `${ed.title} — 第 <strong>${currentIdx + 1}</strong> / 7 題`;
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const ed = EDITIONS[currentEd];
+      itemList.innerHTML = "";
+      ed.items.forEach((it, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "item-btn" + (idx === currentIdx ? " active" : "");
+        btn.innerHTML = `<span class="no">#${pad2(idx + 1)}</span><span>圖庫 #${pad2(it.origId)}｜${showAns && idx === currentIdx ? it.name : "待揭曉構造"}</span>`;
+        btn.onclick = () => { currentIdx = idx; revealedHints = 0; showAns = false; renderSlide(); };
+        itemList.appendChild(btn);
+      });
+    }
+
+    editionTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentEd = btn.dataset.ed;
+      currentIdx = 0;
+      revealedHints = 0;
+      showAns = false;
+      renderSlide();
+    });
+
+    document.getElementById("prevBtn").onclick = () => {
+      currentIdx = (currentIdx - 1 + 7) % 7;
+      revealedHints = 0;
+      showAns = false;
+      renderSlide();
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      currentIdx = (currentIdx + 1) % 7;
+      revealedHints = 0;
+      showAns = false;
+      renderSlide();
+    };
+    document.getElementById("nextHintBtn").onclick = () => {
+      if (revealedHints < 3) revealedHints++;
+      renderSlide();
+    };
+    document.getElementById("showAllHintsBtn").onclick = () => {
+      revealedHints = 3;
+      renderSlide();
+    };
+    toggleAnsBtn.onclick = () => {
+      showAns = !showAns;
+      if (showAns) revealedHints = 3;
+      renderSlide();
+    };
+    document.getElementById("fullscreenBtn").onclick = () => {
+      document.body.classList.toggle("fullscreen-mode");
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+      else if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      else if (e.key.toLowerCase() === "h") document.getElementById("nextHintBtn").click();
+      else if (e.key === " ") { e.preventDefault(); toggleAnsBtn.click(); }
+      else if (e.key === "Escape") document.body.classList.remove("fullscreen-mode");
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>

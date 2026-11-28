@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEAM 奇想造物社｜核心一(1)～(3) 教師線上投影總控台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px;
+    }
+    .wrap { width: 100%; max-width: 960px; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: #fff; padding: 3px; object-fit: cover;
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; }
+    .brand p { margin: 3px 0 0 0; font-size: 0.9rem; color: #94a3b8; }
+    .home-btn {
+      text-decoration: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .home-btn:hover { background: rgba(148, 163, 184, 0.28); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #fff;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h2 { margin: 0 0 8px 0; font-size: 1.18rem; color: #f8fafc; }
+    .card p { margin: 0 0 18px 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.55; }
+    .open-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #0ea5e9;
+      color: #0f172a;
+      font-weight: 900;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .open-btn:hover { background: #38bdf8; }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <img src="../steam_logo.jpg" alt="STEAM Logo" />
+        <div>
+          <h1>STEAM 奇想造物社｜教師線上投影總控台</h1>
+          <p>核心一 (1)～(3) 互動投影教材｜免安裝、支援教室電腦與平板直接投影</p>
+        </div>
+      </div>
+      <a class="home-btn" href="../index.html">🏠 返回社團首頁</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">核心 1-1｜手冊 P. 04～05</span>
+          <h2>🔧 25 項工具黑色輪廓猜謎機</h2>
+          <p>投影工具黑色剪影讓學生搶答編號與名稱，搭配手冊賓果格線進行 5×5 賓果大對決，認識工具功用與安全守則。</p>
+        </div>
+        <a class="open-btn" href="tools-silhouette.html">開啟投影猜謎機 ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">核心 1-2 (上)｜手冊 P. 06</span>
+          <h2>💡 生活痛點提案講解圖卡</h2>
+          <p>引導學生觀察長尾夾、寶特瓶、吸管等日常物品的材質與特性，腦力激盪發想「一物多用」的創客點子。</p>
+        </div>
+        <a class="open-btn" href="pain-point.html">開啟生活痛點圖卡 ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">核心 1-2 (下)｜手冊 P. 07</span>
+          <h2>🔄 情境錯置與隱藏功用圖卡</h2>
+          <p>透過 10 個生活物品出現在「非原本使用地點」的趣味情境，訓練學生逆向觀察與解決生活痛點的工程思維。</p>
+        </div>
+        <a class="open-btn" href="context-shift.html">開啟情境錯置圖卡 ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">核心 1-3｜手冊 P. 08～09</span>
+          <h2>⚙️ 28 項機械構造提示猜謎機</h2>
+          <p>投影 28 項機械構造圖卡並逐步揭曉「三個提示句」，讓學生從構造外觀推論名稱、科學原理與工程作用。</p>
+        </div>
+        <a class="open-btn" href="structures/index.html">開啟機械構造猜謎機 ↗</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      STEAM 奇想造物社｜線上教學投影系統（僅供課堂公開教學投影使用）
+    </div>
+  </div>
+</body>
+</html>
